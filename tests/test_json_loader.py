@@ -32,9 +32,8 @@ def test_get_categories_from_json_returns_categories(tmp_path: Path) -> None:
     assert len(categories) == 1
     assert isinstance(categories[0], Category)
     assert categories[0].name == "Смартфоны"
-    assert len(categories[0].products) == 1
-    assert isinstance(categories[0].products[0], Product)
-    assert categories[0].products[0].name == "Iphone 15"
+    assert isinstance(categories[0].products, str)
+    assert "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n" in categories[0].products
 
 
 def test_get_categories_from_json_missing_file_returns_empty_list() -> None:

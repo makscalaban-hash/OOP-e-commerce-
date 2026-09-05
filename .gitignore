@@ -1,11 +1,20 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
 .venv/
 venv/
-__pycache__/
-*.pyc
-.mypy_cache/
-.pytest_cache/
+.env
+.idea/
+.vscode/
 *.egg-info/
 dist/
 build/
-.idea/
+.mypy_cache/
+.pytest_cache/
 .coverage
+.coverage.*
+logs/
+*.log
+
+# htmlcov/ — НЕ игнорируем (отчёт покрытия нужен в репозитории)

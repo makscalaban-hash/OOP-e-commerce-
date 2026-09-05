@@ -26,3 +26,50 @@ def test_product_attributes_are_independent_between_instances() -> None:
     assert first_product.name != second_product.name
     assert first_product.price != second_product.price
     assert first_product.quantity != second_product.quantity
+
+
+def test_price_getter() -> None:
+    """Геттер price возвращает значение приватной цены."""
+    product = Product("Phone", "Desc", 15000.0, 2)
+    assert product.price == 15000.0
+
+
+def test_price_setter_positive() -> None:
+    """Сеттер обновляет цену при положительном значении."""
+    product = Product("Phone", "Desc", 15000.0, 2)
+    product.price = 20000.0
+    assert product.price == 20000.0
+
+
+def test_price_setter_zero(capsys) -> None:
+    """При нулевой цене выводится сообщение, значение не меняется."""
+    product = Product("Phone", "Desc", 15000.0, 2)
+    product.price = 0
+    captured = capsys.readouterr()
+    assert "Цена не должна быть нулевая или отрицательная" in captured.out
+    assert product.price == 15000.0
+
+
+def test_price_setter_negative(capsys) -> None:
+    """При отрицательной цене выводится сообщение, значение не меняется."""
+    product = Product("Phone", "Desc", 15000.0, 2)
+    product.price = -50
+    captured = capsys.readouterr()
+    assert "Цена не должна быть нулевая или отрицательная" in captured.out
+    assert product.price == 15000.0
+
+
+def test_new_product_from_dict() -> None:
+    """Класс-метод new_product создаёт Product из словаря."""
+    data = {
+        "name": "Xiaomi Redmi Note 11",
+        "description": "1024GB, Синий",
+        "price": 31000.0,
+        "quantity": 14,
+    }
+    product = Product.new_product(data)
+    assert isinstance(product, Product)
+    assert product.name == "Xiaomi Redmi Note 11"
+    assert product.description == "1024GB, Синий"
+    assert product.price == 31000.0
+    assert product.quantity == 14

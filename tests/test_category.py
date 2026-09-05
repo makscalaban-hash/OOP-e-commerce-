@@ -1,11 +1,11 @@
-"""Тесты для класса Category, включая подсчет категорий и товаров."""
+"""Тесты для класса Category, включая приватный список и add_product."""
 
 from src.category import Category
 from src.product import Product
 
 
-def test_category_init_saves_all_attributes(sample_products: list[Product]) -> None:
-    """Проверяет, что при инициализации категории все параметры сохраняются."""
+def test_category_init_saves_name_and_description(sample_products: list[Product]) -> None:
+    """Проверяет, что при инициализации сохраняются name и description."""
     category = Category(
         name="Смартфоны",
         description="Смартфоны, аксессуары и другие гаджеты",
@@ -14,15 +14,6 @@ def test_category_init_saves_all_attributes(sample_products: list[Product]) -> N
 
     assert category.name == "Смартфоны"
     assert category.description == "Смартфоны, аксессуары и другие гаджеты"
-    assert category.products == sample_products
-
-
-def test_category_products_is_list_of_product_objects(sample_products: list[Product]) -> None:
-    """Проверяет, что список товаров категории состоит из объектов Product."""
-    category = Category("Смартфоны", "Описание", sample_products)
-
-    assert isinstance(category.products, list)
-    assert all(isinstance(product, Product) for product in category.products)
 
 
 def test_category_count_increments_on_each_new_category(sample_product: Product) -> None:
@@ -54,3 +45,38 @@ def test_counters_are_shared_across_all_category_instances(sample_product: Produ
 
     assert first_category.category_count == second_category.category_count == 2
     assert first_category.product_count == second_category.product_count == 2
+
+
+def test_add_product_appends_and_increments_counter(sample_product: Product) -> None:
+    """add_product добавляет товар и увеличивает product_count на 1."""
+    category = Category("Смартфоны", "Описание", [])
+    assert Category.product_count == 0
+
+    category.add_product(sample_product)
+    assert Category.product_count == 1
+    assert "Samsung Galaxy S23 Ultra" in category.products
+    assert "180000.0 руб." in category.products
+    assert "Остаток: 5 шт." in category.products
+
+
+def test_add_product_returns_none(sample_product: Product) -> None:
+    """Метод add_product ничего не возвращает."""
+    category = Category("Cat", "Desc", [])
+    result = category.add_product(sample_product)
+    assert result is None
+
+
+def test_products_getter_format(sample_products: list[Product]) -> None:
+    """Геттер products возвращает строку строго по шаблону."""
+    category = Category("Смартфоны", "Описание", sample_products)
+    result = category.products
+
+    assert isinstance(result, str)
+    assert "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт.\n" in result
+    assert "Iphone 15, 210000.0 руб. Остаток: 8 шт.\n" in result
+
+
+def test_products_getter_empty() -> None:
+    """Геттер products для пустой категории возвращает пустую строку."""
+    category = Category("Пустая", "Нет товаров", [])
+    assert category.products == ""
