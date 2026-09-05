@@ -66,10 +66,13 @@ class Product:
         """Строковое представление товара."""
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
-    def __add__(self, other: Product) -> float:
+    def __add__(self, other: object) -> float:
         """Сумма стоимостей товаров на складе (цена × количество).
 
-        Returns:
-            Полная стоимость self и other на складе.
+        Складывать можно только объекты одного и того же класса.
+        При попытке сложить разные классы — TypeError.
         """
-        return self.price * self.quantity + other.price * other.quantity
+        if type(self) is not type(other):
+            raise TypeError("Можно складывать только товары одного класса")
+        other_product = other  # type: ignore[assignment]
+        return self.price * self.quantity + other_product.price * other_product.quantity

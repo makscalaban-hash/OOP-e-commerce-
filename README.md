@@ -48,3 +48,7 @@ poetry run flake8 src/ tests/
 poetry run isort --check-only --diff src/ tests/
 poetry run mypy src/
 ```
+### Урок 4
+- Классы-наследники `Smartphone` и `LawnGrass` от `Product`
+- Ограничение сложения: складывать можно только товары одного класса (`type()`), иначе `TypeError`
+- Ограничение `add_product`: принимаются только `Product` и его наследники (`isinstance`), иначе `TypeError`

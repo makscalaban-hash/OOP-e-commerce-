@@ -38,8 +38,11 @@ class Category:
     def add_product(self, product: Product) -> None:
         """Добавляет продукт в приватный список товаров категории.
 
+        Принимает только Product или его наследников.
         Также увеличивает класс-атрибут product_count на 1.
         """
+        if not isinstance(product, Product):
+            raise TypeError("Можно добавлять только объекты Product или его наследников")
         self.__products.append(product)
         Category.product_count += 1
 
