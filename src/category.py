@@ -47,13 +47,17 @@ class Category:
     def products(self) -> str:
         """Геттер списка товаров в виде строки.
 
-        Каждый товар формируется строго по шаблону:
-        \"Название продукта, X руб. Остаток: X шт.\\n\"
+        Использует строковое представление каждого продукта (__str__).
         """
         result = ""
         for product in self.__products:
-            result += (
-                f"{product.name}, {product.price} руб. "
-                f"Остаток: {product.quantity} шт.\n"
-            )
+            result += f"{product}\n"
         return result
+
+    def __str__(self) -> str:
+        """Строковое представление категории.
+
+        Количество продуктов — сумма quantity всех товаров на складе.
+        """
+        total_quantity = sum(product.quantity for product in self.__products)
+        return f"{self.name}, количество продуктов: {total_quantity} шт."

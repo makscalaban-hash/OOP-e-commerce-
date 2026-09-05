@@ -61,3 +61,15 @@ class Product:
             print("Цена не должна быть нулевая или отрицательная")
             return
         self.__price = new_price
+
+    def __str__(self) -> str:
+        """Строковое представление товара."""
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __add__(self, other: Product) -> float:
+        """Сумма стоимостей товаров на складе (цена × количество).
+
+        Returns:
+            Полная стоимость self и other на складе.
+        """
+        return self.price * self.quantity + other.price * other.quantity
