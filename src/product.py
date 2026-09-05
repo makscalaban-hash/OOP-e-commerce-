@@ -1,5 +1,9 @@
 """Модуль с классом Product — товар интернет-магазина."""
 
+from __future__ import annotations
+
+from typing import Any
+
 
 class Product:
     """Класс, описывающий товар интернет-магазина.
@@ -7,7 +11,6 @@ class Product:
     Attributes:
         name: Название товара.
         description: Описание товара.
-        price: Цена товара (с копейками).
         quantity: Количество товара в наличии, в штуках.
     """
 
@@ -22,5 +25,39 @@ class Product:
         """
         self.name = name
         self.description = description
-        self.price = price
+        self.__price = price
         self.quantity = quantity
+
+    @classmethod
+    def new_product(cls, product_data: dict[str, Any]) -> Product:
+        """Создаёт объект Product из словаря с параметрами товара.
+
+        Args:
+            product_data: Словарь с ключами name, description, price, quantity.
+
+        Returns:
+            Новый экземпляр класса Product.
+        """
+        return cls(
+            name=product_data["name"],
+            description=product_data["description"],
+            price=product_data["price"],
+            quantity=product_data["quantity"],
+        )
+
+    @property
+    def price(self) -> float:
+        """Геттер приватного атрибута цены."""
+        return self.__price
+
+    @price.setter
+    def price(self, new_price: float) -> None:
+        """Сеттер цены с проверкой на положительное значение.
+
+        Если новая цена <= 0, значение не обновляется,
+        в консоль выводится сообщение об ошибке.
+        """
+        if new_price <= 0:
+            print("Цена не должна быть нулевая или отрицательная")
+            return
+        self.__price = new_price
