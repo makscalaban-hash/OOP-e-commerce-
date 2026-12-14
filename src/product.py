@@ -1,26 +1,28 @@
 """Модуль с классом Product — товар интернет-магазина."""
 
+from src.base_product import BaseProduct
+from src.print_mixin import PrintMixin
 
-class Product:
-    """Класс, описывающий товар интернет-магазина.
 
-    Attributes:
-        name: Название товара.
-        description: Описание товара.
-        price: Цена товара (с копейками).
-        quantity: Количество товара в наличии, в штуках.
-    """
+class Product(PrintMixin, BaseProduct):
+    """Базовый класс товара с общей функциональностью для продуктов."""
 
-    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
-        """Инициализирует объект товара и сохраняет переданные параметры.
+    def __init__(
+        self, name: str, description: str, price: float, quantity: int
+    ) -> None:
+        super().__init__(
+            name=name,
+            description=description,
+            price=price,
+            quantity=quantity,
+        )
 
-        Args:
-            name: Название товара.
-            description: Описание товара.
-            price: Цена товара.
-            quantity: Количество товара в наличии.
-        """
-        self.name = name
-        self.description = description
-        self.price = price
-        self.quantity = quantity
+    def __str__(self) -> str:
+        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+
+    def __repr__(self) -> str:
+        return (
+            f"{self.__class__.__name__}("
+            f"{self.name!r}, {self.description!r}, "
+            f"{self.price!r}, {self.quantity!r})"
+        )

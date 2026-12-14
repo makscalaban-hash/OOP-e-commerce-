@@ -1,35 +1,27 @@
 """Модуль с классом Category — категория товаров интернет-магазина."""
 
+from src.base_entity import BaseEntity
 from src.product import Product
 
 
-class Category:
-    """Класс, описывающий категорию товаров интернет-магазина.
-
-    Attributes:
-        name: Название категории.
-        description: Описание категории.
-        products: Список товаров (объектов Product), относящихся к категории.
-
-    Class Attributes:
-        category_count: Общее количество созданных категорий.
-        product_count: Общее количество товаров во всех категориях.
-    """
+class Category(BaseEntity):
+    """Категория товаров интернет-магазина."""
 
     category_count: int = 0
     product_count: int = 0
 
     def __init__(self, name: str, description: str, products: list[Product]) -> None:
-        """Инициализирует объект категории и обновляет атрибуты класса.
-
-        Args:
-            name: Название категории.
-            description: Описание категории.
-            products: Список товаров (объектов Product) данной категории.
-        """
-        self.name = name
-        self.description = description
+        super().__init__(name, description)
         self.products = products
-
         Category.category_count += 1
         Category.product_count += len(products)
+
+    def __str__(self) -> str:
+        return f"{self.name}: {len(self.products)} товаров"
+
+    def add_product(self, product: Product) -> None:
+        """Добавляет товар и обновляет общий счетчик."""
+        if not isinstance(product, Product):
+            raise TypeError("В категорию можно добавлять только объекты Product.")
+        self.products.append(product)
+        Category.product_count += 1
