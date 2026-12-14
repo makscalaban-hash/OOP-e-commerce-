@@ -1,0 +1,14 @@
+Name                  Stmts   Miss  Cover   Missing
+---------------------------------------------------
+src/__init__.py           0      0   100%
+src/base_entity.py        8      1    88%   16
+src/base_product.py      10      1    90%   20
+src/category.py          17      0   100%
+src/json_loader.py       20      0   100%
+src/lawn_grass.py         7      0   100%
+src/order.py             14      0   100%
+src/print_mixin.py        5      0   100%
+src/product.py            9      0   100%
+src/smartphone.py         8      0   100%
+---------------------------------------------------
+TOTAL                    98      2    98%
